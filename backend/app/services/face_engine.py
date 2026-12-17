@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 from collections import deque, Counter
@@ -618,10 +617,7 @@ class FaceTrackEngine:
             interpolation=cv2.INTER_LINEAR
         )
 
-        self.face_detector.setInputSize(
-            (DETECTION_WIDTH, DETECTION_HEIGHT)
-        )
-
+        # Detector input size is already configured during initialization.
         _, small_faces = self.face_detector.detect(
             small_frame
         )

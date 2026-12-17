@@ -1,5 +1,4 @@
 
-import os
 import sys
 from pathlib import Path
 from collections import deque, Counter
@@ -72,7 +71,7 @@ class FaceTrackEngine:
 
         self._validate_models()
 
-        # YuNet detector
+        # YuNet face detector
         self.face_detector = cv2.FaceDetectorYN.create(
             str(FACE_MODEL),
             "",
@@ -82,7 +81,7 @@ class FaceTrackEngine:
             5000
         )
 
-        # Facial expression model
+        # MobileFaceNet expression model
         self.expression_model = FacialExpressionRecog(
             modelPath=str(EXPRESSION_MODEL),
             backendId=cv2.dnn.DNN_BACKEND_OPENCV,
@@ -95,7 +94,7 @@ class FaceTrackEngine:
             ""
         )
 
-        # Per-engine tracking storage
+        # Tracking storage
         self.known_face_features = {}
         self.expression_histories = {}
         self.expression_cache = {}
@@ -401,7 +400,6 @@ class FaceTrackEngine:
             used_ids
         )
 
-        # Returning or previously registered face
         if (
             best_id is not None
             and best_score >= FACE_MATCH_THRESHOLD
@@ -420,14 +418,12 @@ class FaceTrackEngine:
 
             return best_id, tracking_status
 
-        # First registration
         if len(self.known_face_features) == 0:
 
             new_id = self.register_new_face(features)
 
             return new_id, "active"
 
-        # Find pending candidate
         pending_match = None
         best_iou = 0
 
@@ -616,7 +612,6 @@ class FaceTrackEngine:
 
         height, width = frame.shape[:2]
 
-        # Resize for YuNet detection
         small_frame = cv2.resize(
             frame,
             (DETECTION_WIDTH, DETECTION_HEIGHT),
@@ -660,7 +655,6 @@ class FaceTrackEngine:
 
         detected_faces = detected_faces[:MAX_FACES]
 
-        # Match existing tracks
         assignments = self.associate_faces(
             detected_faces
         )
@@ -669,7 +663,6 @@ class FaceTrackEngine:
         tracking_statuses = {}
         used_ids = set()
 
-        # Update existing tracks
         for index, face in enumerate(detected_faces):
 
             if index not in assignments:
@@ -685,7 +678,6 @@ class FaceTrackEngine:
             self.tracked_faces[face_id]["box"] = face.copy()
             self.tracked_faces[face_id]["missed"] = 0
 
-        # Identify unmatched faces
         for index, face in enumerate(detected_faces):
 
             if index in assignments:
@@ -710,7 +702,6 @@ class FaceTrackEngine:
                 "missed": 0
             }
 
-        # Remove lost tracks
         for face_id in list(self.tracked_faces.keys()):
 
             if face_id not in active_faces:
@@ -724,10 +715,8 @@ class FaceTrackEngine:
 
                     del self.tracked_faces[face_id]
 
-        # Expire pending candidates
         self.expire_pending_faces(detected_faces)
 
-        # Process active faces
         results = []
 
         for face_id, face in active_faces.items():

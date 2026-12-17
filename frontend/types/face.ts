@@ -1,9 +1,12 @@
+
 export type ExpressionCategory =
-  | "Happy"
-  | "Sad"
   | "Angry"
-  | "Surprise"
-  | "Neutral";
+  | "Disgust"
+  | "Fearful"
+  | "Happy"
+  | "Neutral"
+  | "Sad"
+  | "Surprised";
 
 export type TrackingStatus = "active" | "re-identified" | "occluded" | "lost";
 
@@ -49,8 +52,8 @@ export interface DetectedFace {
   confidence: number;
   /** Predicted visible facial expression category */
   expression: ExpressionCategory;
-  /** Expression model confidence in [0..1] */
-  expressionConfidence: number;
+  /** Optional expression model confidence; may not be provided by the backend */
+  expressionConfidence?: number;
   /** Normalized bounding box in frame coordinates [0..1] */
   bbox: NormalizedBoundingBox;
   /** Facial landmarks (YuNet 5-point or MediaPipe subset) in normalized coordinates [0..1] */

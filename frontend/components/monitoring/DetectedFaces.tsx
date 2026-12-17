@@ -1,3 +1,4 @@
+
 import { Crosshair, Eye, ScanFace, Smile } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
@@ -22,6 +23,7 @@ export function DetectedFaces({ faces }: { faces: DetectedFace[] }) {
           )
         }
       />
+
       <CardBody>
         {faces.length === 0 ? (
           <EmptyState
@@ -34,6 +36,11 @@ export function DetectedFaces({ faces }: { faces: DetectedFace[] }) {
           <div className="space-y-3">
             {faces.map((face) => {
               const exprMeta = EXPRESSION_META[face.expression];
+
+              const expressionColorClass =
+                exprMeta?.colorClass ??
+                "text-slate-400 bg-slate-500/10 border-slate-500/25";
+
               const statusVariant =
                 face.trackingStatus === "active"
                   ? "success"
@@ -55,39 +62,54 @@ export function DetectedFaces({ faces }: { faces: DetectedFace[] }) {
                       </span>
                       {face.isDemo && <Badge variant="demo">Mock</Badge>}
                     </div>
-                    <Badge variant={statusVariant}>{face.trackingStatus}</Badge>
+
+                    <Badge variant={statusVariant}>
+                      {face.trackingStatus}
+                    </Badge>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
                     <div className="rounded-lg bg-surface px-2.5 py-2 border border-border-subtle">
-                      <p className="text-[11px] text-text-muted">Confidence</p>
+                      <p className="text-[11px] text-text-muted">
+                        Confidence
+                      </p>
                       <p className="mt-0.5 font-mono font-semibold text-text-primary">
                         {formatConfidence(face.confidence)}
                       </p>
                     </div>
+
                     <div className="rounded-lg bg-surface px-2.5 py-2 border border-border-subtle">
-                      <p className="text-[11px] text-text-muted">Expression</p>
+                      <p className="text-[11px] text-text-muted">
+                        Expression
+                      </p>
                       <div className="mt-0.5 flex items-center gap-1.5">
                         <Smile className="h-3.5 w-3.5 text-cyan-400" />
                         <span
-                          className={`rounded px-1.5 py-0.5 text-[11px] font-medium border ${exprMeta.colorClass}`}
+                          className={`rounded px-1.5 py-0.5 text-[11px] font-medium border ${expressionColorClass}`}
                         >
                           {face.expression}
                         </span>
                       </div>
                     </div>
+
                     <div className="rounded-lg bg-surface px-2.5 py-2 border border-border-subtle">
-                      <p className="text-[11px] text-text-muted">Position</p>
+                      <p className="text-[11px] text-text-muted">
+                        Position
+                      </p>
                       <p className="mt-0.5 font-medium text-text-primary flex items-center gap-1">
                         <Crosshair className="h-3 w-3 text-text-muted" />
                         {face.position.zone}
                       </p>
                     </div>
+
                     <div className="rounded-lg bg-surface px-2.5 py-2 border border-border-subtle">
-                      <p className="text-[11px] text-text-muted">Blinks / Landmarks</p>
+                      <p className="text-[11px] text-text-muted">
+                        Blinks / Landmarks
+                      </p>
                       <p className="mt-0.5 font-mono text-text-primary flex items-center gap-1">
                         <Eye className="h-3 w-3 text-text-muted" />
-                        {face.metrics?.blinkCount ?? 0} • {face.landmarks.length} pts
+                        {face.metrics?.blinkCount ?? 0} •{" "}
+                        {face.landmarks.length} pts
                       </p>
                     </div>
                   </div>

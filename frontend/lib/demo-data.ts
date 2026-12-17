@@ -1,3 +1,4 @@
+
 import type {
   DetectedFace,
   ExpressionCategory,
@@ -96,7 +97,7 @@ export const DEMO_RECENT_ACTIVITY: ActivityEventItem[] = [
 export const DEMO_EXPRESSION_DISTRIBUTION: ExpressionDistributionItem[] = [
   { category: "Neutral", count: 1643, percentage: 42, avgConfidence: 0.91 },
   { category: "Happy", count: 1095, percentage: 28, avgConfidence: 0.88 },
-  { category: "Surprise", count: 509, percentage: 13, avgConfidence: 0.82 },
+  { category: "Surprised", count: 509, percentage: 13, avgConfidence: 0.82 },
   { category: "Sad", count: 430, percentage: 11, avgConfidence: 0.79 },
   { category: "Angry", count: 235, percentage: 6, avgConfidence: 0.84 },
 ];
@@ -117,7 +118,7 @@ export const EXPRESSION_META: Record<
     hex: "#38bdf8",
     description: "Relaxed facial musculature without pronounced expression.",
   },
-  Surprise: {
+  Surprised: {
     colorClass: "text-cyan-400 bg-cyan-500/10 border-cyan-500/25",
     barColor: "bg-cyan-500",
     hex: "#06b6d4",
@@ -134,6 +135,18 @@ export const EXPRESSION_META: Record<
     barColor: "bg-rose-500",
     hex: "#f43f5e",
     description: "Lowered brow furrow and compressed lip posture.",
+  },
+  Disgust: {
+    colorClass: "text-orange-400 bg-orange-500/10 border-orange-500/25",
+    barColor: "bg-orange-500",
+    hex: "#f97316",
+    description: "Facial appearance cues associated with the disgust classification.",
+  },
+  Fearful: {
+    colorClass: "text-amber-400 bg-amber-500/10 border-amber-500/25",
+    barColor: "bg-amber-500",
+    hex: "#f59e0b",
+    description: "Facial appearance cues associated with the fearful classification.",
   },
 };
 
@@ -273,7 +286,7 @@ export const DEMO_TRACKED_FACES: TrackedFaceRecord[] = [
     firstSeen: "2026-12-14 10:14:22",
     lastSeen: "2026-12-14 10:38:55",
     confidence: 0.84,
-    dominantExpression: "Surprise",
+    dominantExpression: "Surprised",
     blinkCount: 22,
     reidMatches: 1,
     framesTracked: 6340,
@@ -345,7 +358,7 @@ export const DEMO_EXPRESSION_EVENTS: ExpressionEventRecord[] = [
   {
     id: "exp-3",
     faceId: "FT-1039",
-    expression: "Surprise",
+    expression: "Surprised",
     confidence: 0.83,
     timestamp: "10:38:21",
     isSmileDetected: false,
@@ -407,7 +420,7 @@ export const DEMO_ACTIVITY_SESSIONS: ActivitySessionRecord[] = [
     eventType: "Expression Analysis",
     dominantExpression: "Happy",
     avgFps: 25.4,
-    notes: "Smile detection & 5-class facial appearance classification pass.",
+    notes: "Smile detection & 7-class facial appearance classification pass.",
     faceIds: ["FT-1036", "FT-1041"],
     isDemo: true,
   },
@@ -450,7 +463,7 @@ export const DEMO_ACTIVITY_SESSIONS: ActivitySessionRecord[] = [
     uniqueFaceIds: 5,
     analysisStatus: "Archived (Demo)",
     eventType: "Multi-Face Tracking",
-    dominantExpression: "Surprise",
+    dominantExpression: "Surprised",
     avgFps: 21.5,
     notes: "Five-person concurrent YuNet detection stress evaluation.",
     faceIds: ["FT-1021", "FT-1022", "FT-1023", "FT-1024", "FT-1025"],
